@@ -64,6 +64,7 @@ function resolveStatuslineProjectDir(
   for (const value of [
     process.env.AIDLC_PROJECT_DIR,
     workspaceProjectDir,
+    process.env.ZCODE_PROJECT_DIR,
     process.env.CLAUDE_PROJECT_DIR,
   ]) {
     if (value) {

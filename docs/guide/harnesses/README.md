@@ -60,6 +60,7 @@ Pick your harness:
 | **Cursor** | `/aidlc` | [AI-DLC on Cursor](cursor.md) — one tree for the Cursor IDE and CLI, native subagents and skills, the hooks.json adapter, what's different on Cursor. |
 | **opencode** (1.18.29 or newer, or OpenCode 2) | `/aidlc` | [AI-DLC on opencode](opencode.md) — the split `.aidlc/` + `.opencode/` layout, the adapter plugin, what's different on opencode. |
 | **GitHub Copilot** (CLI ≥ 1.0.74 / VS Code ≥ 1.130) | `/aidlc` | [AI-DLC on GitHub Copilot](copilot.md) — one install for both surfaces, the `.github/` merge, folder trust, what's different on Copilot. |
+| **Z.ai ZCode** (`zcode`) | `aidlc` skill | [AI-DLC on ZCode](zcode.md) — project hooks, `.agents/skills/` discovery, trust, and the ZCode event limits. |
 
 AI-DLC on Kiro (IDE or CLI) works best with **Claude Opus 5.5**, which requires a **paid Kiro plan**.
 

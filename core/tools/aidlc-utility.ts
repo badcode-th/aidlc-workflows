@@ -8123,6 +8123,7 @@ const SCAN_EXCLUDE = new Set([
   ".kiro",
   ".codex",
   ".opencode",
+  ".zcode",
   ".aidlc",
   ".cursor",
   "aidlc-docs",

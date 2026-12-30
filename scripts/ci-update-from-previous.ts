@@ -38,7 +38,7 @@ import { KIRO_HOOK_GROUPS } from "../harness/kiro-ide/hooks/aidlc-kiro-tool-name
 import kiro from "../harness/kiro/manifest.ts";
 import type { WorkResult } from "../tests/harness/work-open.ts";
 
-export const HARNESSES = ["claude", "codex", "copilot", "cursor", "kiro", "kiro-ide", "opencode"] as const;
+export const HARNESSES = ["claude", "codex", "copilot", "cursor", "kiro", "kiro-ide", "opencode", "zcode"] as const;
 const HARNESS_DIRS: Record<(typeof HARNESSES)[number], string> = {
   claude: ".claude",
   codex: ".codex",
@@ -47,6 +47,7 @@ const HARNESS_DIRS: Record<(typeof HARNESSES)[number], string> = {
   kiro: ".kiro",
   "kiro-ide": ".kiro",
   opencode: ".opencode",
+  zcode: ".zcode",
 };
 // Where a copied project's own tool is: `bun <dir>/tools/aidlc.ts`.
 const COPY_TOOL_DIRS: Record<(typeof HARNESSES)[number], string> = {
@@ -57,6 +58,7 @@ const COPY_TOOL_DIRS: Record<(typeof HARNESSES)[number], string> = {
   kiro: ".kiro",
   "kiro-ide": ".kiro",
   opencode: ".aidlc",
+  zcode: ".zcode",
 };
 // A hook command a tree wires: the installed `aidlc engine ...`, a copy's own
 // `bun <dir>/tools/aidlc.ts engine ...`, or a copy's adapter file itself

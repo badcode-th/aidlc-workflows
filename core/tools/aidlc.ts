@@ -3866,7 +3866,7 @@ function dispatcherProjectDirFrom(
   // about an option they did not use.
   const explicit = projectDirFlag(argv.slice(0, limit)).value;
   const value = explicit || process.env.AIDLC_PROJECT_DIR ||
-    process.env.CLAUDE_PROJECT_DIR || process.env.KIRO_PROJECT_DIR;
+    process.env.ZCODE_PROJECT_DIR || process.env.CLAUDE_PROJECT_DIR || process.env.KIRO_PROJECT_DIR;
   return value
     ? (isAbsolute(value) ? value : resolve(process.cwd(), value))
     : process.cwd();
@@ -4237,7 +4237,7 @@ async function pinEnclosingProject(route: Route, argv: readonly string[]): Promi
   if (route.routeOnly === "hook" || route.routeOnly === "statusline" || route.routeOnly === "adapter") return;
   if (projectDirFlag(argv.slice(0, ourFlagLimit([...argv]))).value) return;
   if (
-    process.env.AIDLC_PROJECT_DIR || process.env.CLAUDE_PROJECT_DIR || process.env.KIRO_PROJECT_DIR ||
+    process.env.AIDLC_PROJECT_DIR || process.env.ZCODE_PROJECT_DIR || process.env.CLAUDE_PROJECT_DIR || process.env.KIRO_PROJECT_DIR ||
     process.env.AIDLC_RUNTIME_PROJECT_DIR
   ) return;
   if (moduleProjectDir() !== null) return;

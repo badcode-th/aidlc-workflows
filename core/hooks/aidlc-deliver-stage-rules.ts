@@ -456,6 +456,7 @@ export async function run(input: string): Promise<number> {
   }
   const rawProjectDir =
     process.env.AIDLC_PROJECT_DIR ??
+    process.env.ZCODE_PROJECT_DIR ??
     process.env.CLAUDE_PROJECT_DIR ??
     parsed.cwd ??
     process.cwd();

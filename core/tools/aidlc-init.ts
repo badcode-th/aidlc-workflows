@@ -898,7 +898,8 @@ function modelHarness(value: string): ModelHarness {
     value === "cursor" ||
     value === "kiro" ||
     value === "kiro-ide" ||
-    value === "opencode"
+    value === "opencode" ||
+    value === "zcode"
   ) {
     return value;
   }
@@ -13814,6 +13815,7 @@ export async function main(
   const projectHarnesses = discoverProjectHarnesses(projectDir);
   const explicitProject = argv.includes("--project-dir") ||
     Boolean(process.env.AIDLC_PROJECT_DIR) ||
+    Boolean(process.env.ZCODE_PROJECT_DIR) ||
     Boolean(process.env.CLAUDE_PROJECT_DIR) ||
     Boolean(process.env.KIRO_PROJECT_DIR);
   const recognized = settingsProjectAvailable(projectDir);

@@ -859,7 +859,7 @@ export const PHASE_NUMBERS: Record<string, Phase> = {
 // dev-repo CWD rung, where more than one harness dir can coexist and the Claude
 // tree is canonical (".claude" must win). A real single-harness install never
 // reaches the probe; it resolves by script path.
-export const KNOWN_HARNESS_DIRS = [".claude", ".kiro", ".codex", ".aidlc", ".cursor"] as const;
+export const KNOWN_HARNESS_DIRS = [".claude", ".kiro", ".codex", ".aidlc", ".cursor", ".zcode"] as const;
 
 // True for a plausible harness dir name: a dot-prefixed segment, e.g. ".claude"
 // / ".kiro" / ".gemini". Guards the script-path derivation so an unexpected
@@ -1439,21 +1439,28 @@ export function resolveProjectDir(explicitDir?: string): string {
       : resolvePath(process.cwd(), process.env.AIDLC_PROJECT_DIR);
   }
 
-  // 3. CLAUDE_PROJECT_DIR env var
+  // 3. ZCODE_PROJECT_DIR takes precedence over the Claude compatibility marker.
+  if (process.env.ZCODE_PROJECT_DIR) {
+    return isAbsolute(process.env.ZCODE_PROJECT_DIR)
+      ? process.env.ZCODE_PROJECT_DIR
+      : resolvePath(process.cwd(), process.env.ZCODE_PROJECT_DIR);
+  }
+
+  // 4. CLAUDE_PROJECT_DIR env var
   if (process.env.CLAUDE_PROJECT_DIR) {
     return isAbsolute(process.env.CLAUDE_PROJECT_DIR)
       ? process.env.CLAUDE_PROJECT_DIR
       : resolvePath(process.cwd(), process.env.CLAUDE_PROJECT_DIR);
   }
 
-  // 4. Script path derivation (open-set): this module ships at
+  // 5. Script path derivation (open-set): this module ships at
   //    <project>/<harness>/tools/, so strip "<harness>/tools" for ANY harness
   //    dir name — the project root is the dir two levels up.
   const scriptDir = dirname(fileURLToPath(import.meta.url));
   const fromScript = scriptProjectDir(scriptDir, "tools");
   if (fromScript) return fromScript;
 
-  // 5. CWD has a known harness directory (dev repo).
+  // 6. CWD has a known harness directory (dev repo).
   const cwd = process.cwd();
   for (const h of KNOWN_HARNESS_DIRS) {
     if (existsSync(join(cwd, h))) {
@@ -1508,20 +1515,27 @@ export function resolveProjectDirFromHook(importMetaUrl: string): string {
       : resolvePath(process.cwd(), process.env.AIDLC_PROJECT_DIR);
   }
 
-  // 2. CLAUDE_PROJECT_DIR env var
+  // 2. ZCODE_PROJECT_DIR takes precedence over the Claude compatibility marker.
+  if (process.env.ZCODE_PROJECT_DIR) {
+    return isAbsolute(process.env.ZCODE_PROJECT_DIR)
+      ? process.env.ZCODE_PROJECT_DIR
+      : resolvePath(process.cwd(), process.env.ZCODE_PROJECT_DIR);
+  }
+
+  // 3. CLAUDE_PROJECT_DIR env var
   if (process.env.CLAUDE_PROJECT_DIR) {
     return isAbsolute(process.env.CLAUDE_PROJECT_DIR)
       ? process.env.CLAUDE_PROJECT_DIR
       : resolvePath(process.cwd(), process.env.CLAUDE_PROJECT_DIR);
   }
 
-  // 3. Script path derivation (open-set): hooks ship at
+  // 4. Script path derivation (open-set): hooks ship at
   //    <project>/<harness>/hooks/, so strip "<harness>/hooks" for ANY harness.
   const scriptDir = dirname(fileURLToPath(importMetaUrl));
   const fromScript = scriptProjectDir(scriptDir, "hooks");
   if (fromScript) return fromScript;
 
-  // 4. CWD has a known harness directory (dev repo).
+  // 5. CWD has a known harness directory (dev repo).
   const cwd = process.cwd();
   for (const h of KNOWN_HARNESS_DIRS) {
     if (existsSync(join(cwd, h))) {
@@ -4798,7 +4812,7 @@ export function aidlcRootIntegrations(dir: string): Array<{ path: string; policy
 // installed harness writes into, left out whole because none of them is
 // application code (a .gitignore edit that adds or drops files still moves the
 // fingerprint through those files); and AI-DLC's root settings files.
-const CODEKB_INSTALL_DIRS = ["aidlc", ".aidlc", ".claude", ".codex", ".cursor", ".kiro", ".opencode"];
+const CODEKB_INSTALL_DIRS = ["aidlc", ".aidlc", ".claude", ".codex", ".cursor", ".kiro", ".opencode", ".zcode"];
 const CODEKB_INSTALL_ENTRY_DIRS = [".github/agents", ".github/hooks", ".github/skills", ".agents/skills"];
 export function codekbFingerprintExcludes(projectDir: string, sourceDir: string): string[] {
   if (sourceDir !== projectDir) return [];

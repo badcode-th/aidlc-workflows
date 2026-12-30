@@ -47,7 +47,8 @@ export type ModelHarness =
   | "cursor"
   | "kiro"
   | "kiro-ide"
-  | "opencode";
+  | "opencode"
+  | "zcode";
 export type ModelPolicyLayer =
   | "agent-exception"
   | "group-dial"
@@ -168,6 +169,13 @@ export const HARNESS_HONESTY = Object.freeze({
     message:
       "GitHub Copilot runs every agent on the model you choose in its model picker (/model in the Copilot CLI), so a model or effort set here is kept for other tools and changes nothing in GitHub Copilot.",
   }),
+  zcode: Object.freeze({
+    model: false,
+    effort: false,
+    groupEffort: false,
+    message:
+      "ZCode's model and effort surface is not part of the AI-DLC projection; its session settings remain in ZCode.",
+  }),
 });
 
 type HarnessHonesty = {
@@ -216,6 +224,7 @@ export const HARNESS_PRODUCT_NAMES: Readonly<Record<ModelHarness, string>> = Obj
   kiro: "Kiro CLI",
   "kiro-ide": "Kiro",
   opencode: "opencode",
+  zcode: "Z.ai ZCode",
 });
 
 // The one sentence setup and doctor show on those harnesses. A recorded policy

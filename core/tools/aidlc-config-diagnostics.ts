@@ -601,7 +601,8 @@ export function readConfigDiagnosticRecords(harnessRoot: string): ConfigDiagnost
     distribution !== "cursor" &&
     distribution !== "kiro" &&
     distribution !== "kiro-ide" &&
-    distribution !== "opencode"
+    distribution !== "opencode" &&
+    distribution !== "zcode"
   ) {
     throw new Error(`${path}: distribution must name a supported harness`);
   }
@@ -970,6 +971,11 @@ const HARNESS_CLI: Record<
     required: true,
     minimumVersion: "1.18.29",
     install: "Install or upgrade opencode to 1.18.29 or later; OpenCode 2 works too.",
+  },
+  zcode: {
+    command: "zcode",
+    required: false,
+    install: "Install ZCode and ensure the `zcode` command is available when you want CLI probing.",
   },
 };
 

@@ -9,7 +9,7 @@ import { kiroHome, type KiroPolicyReader } from "./lib-transcripts.ts";
 import { TOOL_KEYS, type ToolKey } from "./lib-tools.ts";
 
 // The engine dirs AI-DLC's harness rows install into (AI-DLC's harness table in aidlc-lib.ts).
-export const ENGINE_DIRS = [".claude", ".kiro", ".codex", ".cursor", ".aidlc"] as const;
+export const ENGINE_DIRS = [".claude", ".kiro", ".codex", ".cursor", ".aidlc", ".zcode"] as const;
 
 // A tool the person named (set-version.ts), with the version they read or null, written into safe.json's environment.
 // A version already found or given is not dropped by a later "I don't know". When no chat log showed which tool the
@@ -265,12 +265,20 @@ export function listIntents(project: string): Intent[] {
 // switch is dropped, and set again only to run a copied tree's `aidlc.ts` with
 // the aidlc executable itself.
 // The project doctor checks is the one on its command line: a project folder the AI tool set for its own session
-// (CLAUDE_PROJECT_DIR, AIDLC_PROJECT_DIR, maybe a parent folder) is not passed on.
+// (ZCODE_PROJECT_DIR, CLAUDE_PROJECT_DIR, AIDLC_PROJECT_DIR, maybe a parent folder) is not passed on.
 // `harnessDir`: the tree doctor checks. AI-DLC reads it from AIDLC_HARNESS_DIR before anything else (aidlc-runtime-paths.ts
 // runtimeHarnessDir); without it a native `aidlc` takes the first harness it finds and a tree's own aidlc.ts its own
 // tree. The AI tool's own pin is never passed on: its name would not match the tree given here.
 export function doctorEnv(cmd: string[], execPath: string, base: NodeJS.ProcessEnv, harnessDir?: string): NodeJS.ProcessEnv {
-  const { BUN_BE_BUN: _inherited, CLAUDE_PROJECT_DIR: _claude, AIDLC_PROJECT_DIR: _aidlc, AIDLC_HARNESS_NAME: _name, AIDLC_HARNESS_DIR: _dir, ...env } = base;
+  const {
+    BUN_BE_BUN: _inherited,
+    ZCODE_PROJECT_DIR: _zcode,
+    CLAUDE_PROJECT_DIR: _claude,
+    AIDLC_PROJECT_DIR: _aidlc,
+    AIDLC_HARNESS_NAME: _name,
+    AIDLC_HARNESS_DIR: _dir,
+    ...env
+  } = base;
   if (harnessDir) env.AIDLC_HARNESS_DIR = harnessDir;
   const isBun = /(^|[\\/])bun(\.exe)?$/i.test(execPath);
   if (cmd[0] === execPath && cmd.length > 1 && !isBun) env.BUN_BE_BUN = "1";
