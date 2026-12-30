@@ -18,6 +18,7 @@ export const BINDING_HEADINGS: Readonly<Record<string, string>> = {
   "kiro-ide": "Kiro IDE",
   codex: "Codex CLI",
   cursor: "Cursor",
+  hermes: "Nous Research Hermes Agent",
   opencode: "opencode",
   copilot: "GitHub Copilot",
   zcode: "Z.ai ZCode",

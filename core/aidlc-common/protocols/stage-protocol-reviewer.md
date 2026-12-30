@@ -486,6 +486,12 @@ If `directive.reviewer` is present, use ZCode's agent delegation mechanism for t
 
 ---
 
+### Nous Research Hermes Agent
+
+If `directive.reviewer` is present, use Hermes's agent delegation mechanism for the named reviewer and keep the review receipt sequence from the shared protocol. Do not treat a Hermes child session's prompt as a person's reply.
+
+---
+
 ### GitHub Copilot
 
 If `directive.reviewer` is present, invoke the reviewer as a sub-agent (delegate to the reviewer custom agent - the `.github/agents/` roster is exposed as callable agents).

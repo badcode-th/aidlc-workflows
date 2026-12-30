@@ -599,6 +599,7 @@ export function readConfigDiagnosticRecords(harnessRoot: string): ConfigDiagnost
     distribution !== "codex" &&
     distribution !== "copilot" &&
     distribution !== "cursor" &&
+    distribution !== "hermes" &&
     distribution !== "kiro" &&
     distribution !== "kiro-ide" &&
     distribution !== "opencode" &&
@@ -976,6 +977,11 @@ const HARNESS_CLI: Record<
     command: "zcode",
     required: false,
     install: "Install ZCode and ensure the `zcode` command is available when you want CLI probing.",
+  },
+  hermes: {
+    command: "hermes",
+    required: false,
+    install: "Install Hermes Agent and ensure the `hermes` command is available when you want CLI probing.",
   },
 };
 

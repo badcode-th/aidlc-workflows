@@ -3,7 +3,7 @@
 AI-DLC (AI-Driven Development Life Cycle) turns AI coding assistants into
 structured, verifiable software-delivery workflows. One harness-neutral core
 runs natively in Claude Code, Kiro CLI, Kiro IDE, Codex CLI, Cursor, opencode,
-GitHub Copilot, and Z.ai ZCode.
+GitHub Copilot, Z.ai ZCode, and Nous Research Hermes Agent.
 
 ![version](https://img.shields.io/badge/version-2.12.0-blue)
 ![license](https://img.shields.io/badge/license-MIT--0-green)
@@ -68,7 +68,7 @@ aidlc doctor
 ```
 
 Replace `claude` with `kiro`, `kiro-v2`, `codex`, `cursor`, `opencode`,
-`copilot`, or `zcode`. Running `aidlc config` without `--harness` starts the interactive
+`copilot`, `hermes`, or `zcode`. Running `aidlc config` without `--harness` starts the interactive
 setup when a terminal is available. If you use Kiro IDE's own terminal in a
 project folder you have not trusted yet, Kiro first asks whether you trust it.
 Choose **Trust Folder & Continue** only for your own project or one you have
@@ -104,6 +104,7 @@ guide in the table below. The complete walkthrough is in
 | opencode >= 1.18.29 / OpenCode 2 | `aidlc config --harness opencode` | `opencode` | `/aidlc` | [opencode](docs/guide/harnesses/opencode.md) |
 | GitHub Copilot CLI >= 1.0.74 / VS Code >= 1.130 | `aidlc config --harness copilot` | Copilot CLI or VS Code | `/aidlc` | [GitHub Copilot](docs/guide/harnesses/copilot.md) |
 | Z.ai ZCode | `aidlc config --harness zcode` | `zcode` | `aidlc` skill | [ZCode](docs/guide/harnesses/zcode.md) |
+| Nous Research Hermes Agent | `aidlc config --harness hermes` | `hermes` | `aidlc` skill | [Hermes](docs/guide/harnesses/hermes.md) |
 
 AI-DLC 2.11.3 and earlier, and the 2.11.4 previews of 2026-11-04 and 2026-11-05, read the two Kiro names the other way: Kiro is `--harness kiro-ide` and Kiro CLI (V2) is `--harness kiro`, and they do not know `kiro-v2`. `--harness kiro-ide` names Kiro on those releases and on this one.
 

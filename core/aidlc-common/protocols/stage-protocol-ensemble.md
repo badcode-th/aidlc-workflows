@@ -142,6 +142,12 @@ Follow the directive's pipeline receipts in order. When ZCode delegates a stage 
 
 ---
 
+### Nous Research Hermes Agent
+
+Follow the directive's pipeline receipts in order. When Hermes delegates a stage helper, the conductor keeps the helper's work in the worktree named by the directive and waits for its result; a helper prompt is not a human turn.
+
+---
+
 ### GitHub Copilot
 
 **Pipeline receipt rule:** after every pipeline delegation returns, run that link's command from `directive.pipeline.record` before the next delegation, and resume from `directive.pipeline.completed`.

@@ -252,7 +252,7 @@ sequenceDiagram
 ## Source vs distribution (one core, many harnesses)
 
 The framework is **authored once and generated per harness** — today Claude
-Code, Kiro CLI, Kiro IDE, Codex CLI, Cursor, opencode, GitHub Copilot, and Z.ai ZCode, and
+Code, Kiro CLI, Kiro IDE, Codex CLI, Cursor, opencode, GitHub Copilot, Z.ai ZCode, and Nous Research Hermes Agent, and
 any capable CLI you port it to. The
 hand-authored source is a harness-neutral `core/` plus a thin `harness/<name>/`
 surface per CLI; `bun scripts/package.ts` materializes ignored local
@@ -275,7 +275,7 @@ scripts/build-binaries.ts # release-only binary compiler + smoke gate, writing
                        #   under ignored build/binaries/
 dist/<harness>/        # GENERATED + ignored: claude/.claude, kiro/.kiro,
                        #   kiro-ide/.kiro, codex/{.codex,.agents},
-                       #   opencode/{.aidlc,.opencode}, copilot/{.aidlc,.github}, zcode/.zcode — never hand-edited
+                       #   opencode/{.aidlc,.opencode}, copilot/{.aidlc,.github}, zcode/.zcode, hermes/.hermes — never hand-edited
 ```
 
 `core/` `.ts` is byte-copied untransformed; the runtime `harnessDir()` seam

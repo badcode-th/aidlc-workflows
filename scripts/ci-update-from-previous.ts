@@ -38,12 +38,13 @@ import { KIRO_HOOK_GROUPS } from "../harness/kiro-ide/hooks/aidlc-kiro-tool-name
 import kiro from "../harness/kiro/manifest.ts";
 import type { WorkResult } from "../tests/harness/work-open.ts";
 
-export const HARNESSES = ["claude", "codex", "copilot", "cursor", "kiro", "kiro-ide", "opencode", "zcode"] as const;
+export const HARNESSES = ["claude", "codex", "copilot", "cursor", "hermes", "kiro", "kiro-ide", "opencode", "zcode"] as const;
 const HARNESS_DIRS: Record<(typeof HARNESSES)[number], string> = {
   claude: ".claude",
   codex: ".codex",
   copilot: ".github",
   cursor: ".cursor",
+  hermes: ".hermes",
   kiro: ".kiro",
   "kiro-ide": ".kiro",
   opencode: ".opencode",
@@ -55,6 +56,7 @@ const COPY_TOOL_DIRS: Record<(typeof HARNESSES)[number], string> = {
   codex: ".codex",
   copilot: ".aidlc",
   cursor: ".cursor",
+  hermes: ".hermes",
   kiro: ".kiro",
   "kiro-ide": ".kiro",
   opencode: ".aidlc",

@@ -1602,6 +1602,8 @@ function hostNamedChat(projectDir: string): string | null {
       return claudeNamedChat()?.session ?? null;
     case ".kiro":
       return validSessionId(process.env.KIRO_SESSION_ID);
+    case ".hermes":
+      return validSessionId(process.env.HERMES_SESSION_ID);
     case ".zcode":
       return validSessionId(process.env.ZCODE_SESSION_ID);
     default:
@@ -1616,7 +1618,7 @@ function hostNamedChat(projectDir: string): string | null {
 // tree, which the chats of one window share; on Cursor and Copilot the hook
 // before each of the agent's shell commands writes that command's chat there
 // unless the tree already names it (writeChatUnlessNamed).
-export const CHAT_NAMING_HOSTS: ReadonlySet<string> = new Set(["claude", "codex", "kiro", "opencode", "zcode"]);
+export const CHAT_NAMING_HOSTS: ReadonlySet<string> = new Set(["claude", "codex", "hermes", "kiro", "opencode", "zcode"]);
 
 // Whether the host itself names the chat this command runs in (its own
 // variable in the agent's shell, or the id its plugin hands each command), not
@@ -1661,7 +1663,7 @@ export function carriesAgentHostSign(env: NodeJS.ProcessEnv = process.env): bool
 // is handed, or the thread id Codex gives the commands it runs.
 export function chatIdOnCommand(env: NodeJS.ProcessEnv = process.env): boolean {
   return validSessionId(env.AIDLC_SESSION_OVERRIDE) !== null ||
-    validSessionId(env.CODEX_THREAD_ID) !== null || validSessionId(env.ZCODE_SESSION_ID) !== null;
+    validSessionId(env.CODEX_THREAD_ID) !== null || validSessionId(env.HERMES_SESSION_ID) !== null || validSessionId(env.ZCODE_SESSION_ID) !== null;
 }
 
 // Both ends of this command are a terminal. On its own this says nothing about
@@ -1706,6 +1708,7 @@ const AGENT_HOST_TERMINALS: Readonly<Record<string, string>> = Object.freeze({
   kiro: "Kiro",
 });
 const AGENT_HOST_PREFIXES: Readonly<Record<string, string>> = Object.freeze({
+  HERMES_: "Nous Research Hermes Agent",
   ZCODE_: "Z.ai ZCode",
   CLAUDECODE: "Claude Code",
   CLAUDE_CODE_: "Claude Code",

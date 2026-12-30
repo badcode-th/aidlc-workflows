@@ -61,6 +61,7 @@ Pick your harness:
 | **opencode** (1.18.29 or newer, or OpenCode 2) | `/aidlc` | [AI-DLC on opencode](opencode.md) — the split `.aidlc/` + `.opencode/` layout, the adapter plugin, what's different on opencode. |
 | **GitHub Copilot** (CLI ≥ 1.0.74 / VS Code ≥ 1.130) | `/aidlc` | [AI-DLC on GitHub Copilot](copilot.md) — one install for both surfaces, the `.github/` merge, folder trust, what's different on Copilot. |
 | **Z.ai ZCode** (`zcode`) | `aidlc` skill | [AI-DLC on ZCode](zcode.md) — project hooks, `.agents/skills/` discovery, trust, and the ZCode event limits. |
+| **Nous Research Hermes Agent** (`hermes`) | `aidlc` skill | [AI-DLC on Hermes](hermes.md) — global shell-hook setup, external skill discovery, and Hermes event limits. |
 
 AI-DLC on Kiro (IDE or CLI) works best with **Claude Opus 5.5**, which requires a **paid Kiro plan**.
 

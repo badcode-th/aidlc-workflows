@@ -23,6 +23,7 @@ const RELEASE_DISTRIBUTIONS = [
   "codex",
   "copilot",
   "cursor",
+  "hermes",
   "kiro",
   "kiro-ide",
   "opencode",

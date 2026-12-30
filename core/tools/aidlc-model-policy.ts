@@ -45,6 +45,7 @@ export type ModelHarness =
   | "codex"
   | "copilot"
   | "cursor"
+  | "hermes"
   | "kiro"
   | "kiro-ide"
   | "opencode"
@@ -176,6 +177,13 @@ export const HARNESS_HONESTY = Object.freeze({
     message:
       "ZCode's model and effort surface is not part of the AI-DLC projection; its session settings remain in ZCode.",
   }),
+  hermes: Object.freeze({
+    model: false,
+    effort: false,
+    groupEffort: false,
+    message:
+      "Hermes Agent's model and effort surface is not part of the AI-DLC projection; its session settings remain in Hermes.",
+  }),
 });
 
 type HarnessHonesty = {
@@ -221,6 +229,7 @@ export const HARNESS_PRODUCT_NAMES: Readonly<Record<ModelHarness, string>> = Obj
   codex: "Codex CLI",
   copilot: "GitHub Copilot",
   cursor: "Cursor",
+  hermes: "Nous Research Hermes Agent",
   kiro: "Kiro CLI",
   "kiro-ide": "Kiro",
   opencode: "opencode",

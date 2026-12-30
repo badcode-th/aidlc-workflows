@@ -896,6 +896,7 @@ function modelHarness(value: string): ModelHarness {
     value === "codex" ||
     value === "copilot" ||
     value === "cursor" ||
+    value === "hermes" ||
     value === "kiro" ||
     value === "kiro-ide" ||
     value === "opencode" ||
@@ -9029,6 +9030,9 @@ function firstRunNextCommands(distribution: string): [string, string] {
   }
   if (distribution === "copilot") {
     return ["copilot                        open Copilot CLI in this repo", '/aidlc "what you want built"  describe your first intent'];
+  }
+  if (distribution === "hermes") {
+    return ["hermes                         open Hermes Agent in this repo", "ask Hermes to run the `aidlc` skill and describe what you want built"];
   }
   return ["claude                         open Claude Code in this repo", '/aidlc "what you want built"  describe your first intent'];
 }

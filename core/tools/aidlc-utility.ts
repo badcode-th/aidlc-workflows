@@ -8124,6 +8124,7 @@ const SCAN_EXCLUDE = new Set([
   ".codex",
   ".opencode",
   ".zcode",
+  ".hermes",
   ".aidlc",
   ".cursor",
   "aidlc-docs",

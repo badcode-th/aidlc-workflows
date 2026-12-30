@@ -1,0 +1,15 @@
+# Add this block to ~/.hermes/config.yaml yourself. AI-DLC never edits or
+# auto-accepts Hermes's global hook configuration.
+hooks:
+  on_session_start:
+    - command: "{{INVOKE}} engine adapter hermes session-start"
+  pre_llm_call:
+    - command: "{{INVOKE}} engine adapter hermes record-human-turn"
+  pre_tool_call:
+    - command: "{{INVOKE}} engine adapter hermes guard-tool-call"
+      matcher: "terminal"
+  post_tool_call:
+    - command: "{{INVOKE}} engine adapter hermes post-tool"
+      matcher: "terminal|clarify"
+  on_session_end:
+    - command: "{{INVOKE}} engine adapter hermes session-end"
